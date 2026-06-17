@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Question for You 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush-1:#ffeaf1;
+    --blush-2:#fff6ed;
+    --rose:#d9466b;
+    --rose-soft:#f5a9bd;
+    --plum:#4a2640;
+    --cream:#fffdfb;
+    --gold:#e7b86d;
+    --blue:#4f8ff7;
+    --shadow: 0 18px 40px -12px rgba(74,38,64,0.25);
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Quicksand', sans-serif;
+    background:linear-gradient(160deg, var(--blush-1), var(--blush-2));
+    color:var(--plum);
+    overflow:hidden;
+    position:relative;
+  }
+
+  .ambient-hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    overflow:hidden;
+  }
+  .ambient-hearts svg{
+    position:absolute;
+    bottom:-10vh;
+    opacity:0.55;
+    animation:floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.55; }
+    90%{ opacity:0.4; }
+    100%{ transform:translateY(-115vh) rotate(25deg); opacity:0; }
+  }
+
+  .scene{
+    position:relative;
+    z-index:1;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .hidden{ display:none !important; }
+
+  .card{
+    position:relative;
+    background:var(--cream);
+    border-radius:28px;
+    padding:48px 38px 40px;
+    max-width:420px;
+    width:100%;
+    text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .card.with-badge::before{
+    content:"♥";
+    position:absolute;
+    top:-22px;
+    left:50%;
+    transform:translateX(-50%);
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:var(--rose);
+    color:var(--cream);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    box-shadow:0 6px 14px -4px rgba(217,70,107,0.6);
+  }
+
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:1.7rem;
+    color:var(--rose);
+    margin:8px 0 4px;
+  }
+
+  .question{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:700;
+    font-size:2.1rem;
+    line-height:1.25;
+    margin:6px 0 30px;
+  }
+  .question.beat{ animation:heartbeat 2.6s ease-in-out infinite; }
+  @keyframes heartbeat{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.035); }
+  }
+
+  .line{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:1.3rem;
+    line-height:1.5;
+    margin:6px 0 18px;
+  }
+
+  .button-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-top:6px;
+  }
+
+  button{
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    border:none;
+    cursor:pointer;
+    border-radius:999px;
+  }
+  button:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  .btn-primary{
+    background:linear-gradient(135deg, var(--rose), var(--rose-soft));
+    color:#fff;
+    font-size:1.05rem;
+    padding:16px 34px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    box-shadow:0 12px 24px -8px rgba(217,70,107,0.55);
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:hover{ transform:translateY(-2px) scale(1.03); }
+  .btn-primary:active{ transform:scale(0.94); }
+  .btn-primary svg{ width:16px; height:16px; fill:#fff; }
+
+  .btn-runaway{
+    background:var(--blush-1);
+    color:#a9647c;
+    font-size:0.95rem;
+    padding:14px 26px;
+    box-shadow:0 6px 14px -6px rgba(74,38,64,0.18);
+    transition:transform 0.18s ease;
+    z-index:5;
+  }
+  .btn-runaway.roaming{ position:fixed; }
+
+  .btn-blue{ background:var(--blue); color:#f5f9ff; padding:15px 28px; font-size:1rem; }
+  .btn-red{ background:var(--rose); color:#fff; padding:15px 28px; font-size:1rem; }
+
+  .hint{
+    margin-top:22px;
+    font-size:0.82rem;
+    color:#b78a9a;
+  }
+
+  .reveal{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:1.8rem;
+    color:var(--rose);
+    min-height:30px;
+    margin-top:18px;
+  }
+
+  .success-headline{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:2.4rem;
+    color:var(--rose);
+    margin:0 0 22px;
+    text-shadow:0 2px 0 rgba(255,255,255,0.6);
+  }
+
+  .photo-frame{
+    position:relative;
+    background:var(--cream);
+    border-radius:18px;
+    padding:18px 18px 22px;
+    margin-top:6px;
+  }
+  .washi{
+    position:absolute;
+    top:-14px;
+    left:50%;
+    transform:translateX(-50%) rotate(-2deg);
+    width:140px;
+    height:30px;
+    background:repeating-linear-gradient(135deg, var(--rose-soft) 0 10px, #ffd3e1 10px 20px);
+    opacity:0.9;
+    border-radius:3px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.08);
+  }
+
+  .video-wrap{
+    position:relative;
+    width:100%;
+    height:0;
+    padding-bottom:56.25%;
+    border-radius:12px;
+    overflow:hidden;
+    background:#000;
+  }
+  .video-wrap iframe{
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    border:0;
+  }
+  .video-fallback{
+    display:block;
+    margin-top:10px;
+    font-size:0.8rem;
+    color:#b78a9a;
+  }
+  .video-fallback a{
+    color:var(--rose);
+    font-weight:600;
+    text-decoration:underline;
+  }
+
+  .signoff{
+    margin-top:18px;
+    font-family:'Caveat', cursive;
+    font-size:1.3rem;
+    color:#a9647c;
+  }
+
+  .confetti{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .confetti svg{
+    position:absolute;
+    top:-8vh;
+    animation:fallDown linear infinite;
+  }
+  @keyframes fallDown{
+    0%{ transform:translateY(0) rotate(0deg); opacity:0; }
+    8%{ opacity:0.9; }
+    100%{ transform:translateY(112vh) rotate(180deg); opacity:0.7; }
+  }
+
+  @media (max-width:480px){
+    .card{ padding:40px 24px 32px; }
+    .question{ font-size:1.7rem; }
+    .line{ font-size:1.1rem; }
+    .success-headline{ font-size:1.9rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .question.beat{ animation:none; }
+    .ambient-hearts svg, .confetti svg{ animation:none; opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient-hearts" id="ambientHearts" aria-hidden="true"></div>
+<div class="confetti hidden" id="confetti" aria-hidden="true"></div>
+
+<!-- ===== Scene 1: the question ===== -->
+<section class="scene" id="scene1">
+  <div class="card with-badge">
+    <p class="eyebrow">Hello baby, I have one question</p>
+    <h1 class="question beat">Do you love me?</h1>
+    <div class="button-row">
+      <button class="btn-primary" onclick="goToScene('scene2')" aria-label="Yes">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.6 2 5 5.6 5c2 0 3.4 1 4.4 2.4C11 6 12.4 5 14.4 5 18 5 19.6 8.6 22 11.8 19.5 16.4 12 21 12 21z"/></svg>
+        Yes
+      </button>
+      <button class="btn-runaway" id="noBtn1" aria-label="No, but you can try to catch this button">No</button>
+    </div>
+    <p class="hint">go ahead, try to click "No" 😏</p>
+  </div>
+</section>
+
+<!-- ===== Scene 2: the song ===== -->
+<section class="scene hidden" id="scene2">
+  <div class="card" style="max-width:480px;">
+    <h1 class="success-headline">I love you too 💕</h1>
+    <div class="photo-frame">
+      <div class="washi"></div>
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&loop=1&playlist=dQw4w9WgXcQ&rel=0"
+          title="A little something for you"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <span class="video-fallback">Video not loading? <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener">Watch it here</a> instead, then tap the speaker icon on the player to unmute 🔊</span>
+    </div>
+    <div class="button-row" style="margin-top:24px;">
+      <button class="btn-runaway" style="z-index:1;" onclick="goToScene('scene3')">✕ Don't click here</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Scene 3: the trick question ===== -->
+<section class="scene hidden" id="scene3">
+  <div class="card">
+    <p class="eyebrow">an old trick, an old question</p>
+    <p class="line">I said not to press it... but let's try again 😏</p>
+    <p class="line" style="font-size:1.4rem; margin-bottom:24px;">What's my favorite color?</p>
+    <div class="button-row" id="colorButtons">
+      <button class="btn-red" onclick="pickColor('red')">Red</button>
+      <button class="btn-blue" onclick="pickColor('blue')">Blue</button>
+    </div>
+    <p class="reveal" id="colorResult"></p>
+  </div>
+</section>
+
+<!-- ===== Scene 5: something for later ===== -->
+<section class="scene hidden" id="scene5">
+  <div class="card">
+    <p class="eyebrow">something for later</p>
+    <p class="line">Let's play a game called "Sky" 🌌 — it's so good, and it's for couples.</p>
+    <p class="line">It's relaxing and full of beautiful graphics.</p>
+    <p class="line">Then let me sleep, and then we watch The Rookie together 📺</p>
+  </div>
+</section>
+
+<!-- ===== Scene 6: one more question ===== -->
+<section class="scene hidden" id="scene6">
+  <div class="card with-badge">
+    <p class="eyebrow">one more thing</p>
+    <h1 class="question" style="font-size:1.9rem;">Is Atef stupid? 🙃</h1>
+    <div class="button-row">
+      <button class="btn-primary" onclick="finalScene()" aria-label="Yes">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.6 2 5 5.6 5c2 0 3.4 1 4.4 2.4C11 6 12.4 5 14.4 5 18 5 19.6 8.6 22 11.8 19.5 16.4 12 21 12 21z"/></svg>
+        Yes
+      </button>
+      <button class="btn-runaway" id="noBtn2" aria-label="No, but you can try to catch this button">No</button>
+    </div>
+    <p class="hint">good luck catching that button 😏</p>
+  </div>
+</section>
+
+<!-- ===== Scene 7: the finale ===== -->
+<section class="scene hidden" id="scene7">
+  <div class="card" style="max-width:480px;">
+    <h1 class="success-headline">I love youuu biscuiiit 🍪💛</h1>
+    <div class="photo-frame">
+      <div class="washi"></div>
+      <p class="line" style="margin:8px 0 0;">no tricks this time. just this.</p>
+    </div>
+    <p class="signoff">forever &amp; always 💕</p>
+  </div>
+</section>
+
+<script>
+  function heartSVG(color, size){
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" style="fill:${color}">
+      <path d="M12 21s-7.5-4.6-10-9.2C.4 8.6 2 5 5.6 5c2 0 3.4 1 4.4 2.4C11 6 12.4 5 14.4 5 18 5 19.6 8.6 22 11.8 19.5 16.4 12 21 12 21z"/>
+    </svg>`;
+  }
+
+  const ambientColors = ['#f5a9bd', '#ffd3e1', '#e7b86d', '#d9466b'];
+  const ambientContainer = document.getElementById('ambientHearts');
+  for(let i=0;i<14;i++){
+    const el = document.createElement('div');
+    const size = 14 + Math.random()*20;
+    const left = Math.random()*100;
+    const duration = 10 + Math.random()*10;
+    const delay = Math.random()*-20;
+    const color = ambientColors[i % ambientColors.length];
+    el.innerHTML = heartSVG(color, size);
+    el.style.left = left + 'vw';
+    el.style.animationDuration = duration + 's';
+    el.style.animationDelay = delay + 's';
+    ambientContainer.appendChild(el.firstChild);
+  }
+
+  const teases = ['No', 'Nope!', 'Try again', 'Catch me!', 'Nuh-uh', 'Not happening', 'Almost!'];
+
+  function attachRunaway(btn){
+    let teaseIndex = 0;
+    function moveButton(){
+      if(!btn.classList.contains('roaming')) btn.classList.add('roaming');
+      const w = btn.offsetWidth || 110;
+      const h = btn.offsetHeight || 50;
+      const margin = 16;
+      const maxX = Math.max(margin, window.innerWidth - w - margin);
+      const maxY = Math.max(margin, window.innerHeight - h - margin);
+      const x = margin + Math.random() * (maxX - margin);
+      const y = margin + Math.random() * (maxY - margin);
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+      teaseIndex = (teaseIndex + 1) % teases.length;
+      btn.textContent = teases[teaseIndex];
+    }
+    ['pointerenter','mouseenter','touchstart','focus'].forEach(evt => {
+      btn.addEventListener(evt, function(e){
+        e.preventDefault();
+        moveButton();
+      }, {passive:false});
+    });
+  }
+  attachRunaway(document.getElementById('noBtn1'));
+  attachRunaway(document.getElementById('noBtn2'));
+
+  function goToScene(id){
+    document.querySelectorAll('.scene').forEach(s => s.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  function finalScene(){
+    goToScene('scene7');
+    launchConfetti(34);
+  }
+
+  document.querySelector('#scene1 .btn-primary').addEventListener('click', () => launchConfetti(18));
+
+  function pickColor(color){
+    const result = document.getElementById('colorResult');
+    document.getElementById('colorButtons').style.pointerEvents = 'none';
+    document.getElementById('colorButtons').style.opacity = '0.5';
+    result.textContent = color === 'blue' ? 'I love you 💙' : 'yefdah settek 😆';
+    setTimeout(() => goToScene('scene5'), 5000);
+  }
+
+  const scene5Observer = new MutationObserver(() => {
+    if(!document.getElementById('scene5').classList.contains('hidden')){
+      setTimeout(() => goToScene('scene6'), 10000);
+    }
+  });
+  scene5Observer.observe(document.getElementById('scene5'), { attributes:true, attributeFilter:['class'] });
+
+  function launchConfetti(count){
+    const confettiEl = document.getElementById('confetti');
+    confettiEl.classList.remove('hidden');
+    const colors = ['#d9466b', '#f5a9bd', '#e7b86d', '#ffd3e1'];
+    for(let i=0;i<count;i++){
+      const el = document.createElement('div');
+      const size = 10 + Math.random()*16;
+      const left = Math.random()*100;
+      const duration = 5 + Math.random()*6;
+      const delay = Math.random()*6;
+      const color = colors[i % colors.length];
+      el.innerHTML = heartSVG(color, size);
+      el.style.left = left + 'vw';
+      el.style.animationDuration = duration + 's';
+      el.style.animationDelay = delay + 's';
+      confettiEl.appendChild(el.firstChild);
+      setTimeout(() => el.remove(), (duration + delay) * 1000 + 200);
+    }
+  }
+</script>
+
+</body>
+</html>
